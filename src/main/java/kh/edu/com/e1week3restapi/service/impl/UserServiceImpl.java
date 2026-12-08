@@ -17,7 +17,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.UUID;
 
-import static java.util.stream.Collectors.toList;
 
 // User Service Implementation
 @Service // refer to business logic and transaction
@@ -43,7 +42,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteById(UUID id) {
-        //
+        //Validate user ID
+
+
         if (!userRepository.existsById(id)){
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -52,14 +53,22 @@ public class UserServiceImpl implements UserService {
         }
         userRepository.deleteById(id);
     }
+
     @Override
     public UserDto addNew(UserAddDto userAddDto) {
-        User user = userMapper.userAddtoToUser(userAddDto);
+        if (userRepository.existsByUsername(userAddDto.username())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Username already exitsts"
+            );
+        }
 
+        User user = userMapper.userAddtoToUser(userAddDto);
         user.setId(UUID.randomUUID());
         User savedUser = userRepository.save(user);
         return new UserDto(savedUser.getId(), savedUser.getFullName());
     }
+
     @Override
     public List<UserDto> getAll() {
         return userRepository.findAll()
