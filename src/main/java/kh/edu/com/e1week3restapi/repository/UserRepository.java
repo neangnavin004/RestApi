@@ -10,4 +10,8 @@ import java.util.UUID;
 @Repository // Refer data access object implementation
 public interface UserRepository extends JpaRepository<User, UUID> {
 
+    boolean existsByUsername(String username);
+
+
+
 }
