@@ -17,10 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.UUID;
 
-<<<<<<< HEAD:src/main/java/kh/edu/com/ecommerceapi/service/impl/UserServiceImpl.java
-=======
 
->>>>>>> origin/main:src/main/java/kh/edu/com/e1week3restapi/service/impl/UserServiceImpl.java
 // User Service Implementation
 @Service // refer to business logic and transaction
 @RequiredArgsConstructor
