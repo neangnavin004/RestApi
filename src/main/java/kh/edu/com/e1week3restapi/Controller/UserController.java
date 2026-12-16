@@ -3,6 +3,7 @@ package kh.edu.com.e1week3restapi.Controller;
 
 import kh.edu.com.e1week3restapi.dto.UserAddDto;
 import kh.edu.com.e1week3restapi.dto.UserDto;
+import kh.edu.com.e1week3restapi.dto.UserUpdateDto;
 import kh.edu.com.e1week3restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,13 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
+
+    @PutMapping("/{id}")
+    public UserDto updateById(@PathVariable UUID id,
+                              @RequestBody UserUpdateDto userUpdateDto) {
+        return null;
+        //return userService.updateById(id, userUpdateDto);
+    }
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
