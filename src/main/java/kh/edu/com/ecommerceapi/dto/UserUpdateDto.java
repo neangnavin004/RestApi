@@ -1,6 +1,9 @@
 package kh.edu.com.ecommerceapi.dto;
 
+import java.util.UUID;
+
 public record UserUpdateDto(
-        String fullName
+        String fullName,
+        UUID id
 ) {
 }
